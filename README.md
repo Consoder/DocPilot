@@ -75,4 +75,4 @@ This is **not a production deployment**. It has no authentication, tenant isolat
 
 ## Maintainer
 
-[Consoder](https://github.com/Consoder)
+Built by [Kartik Bhargava](https://kartikbhargava.vercel.app/) ([@Consoder](https://github.com/Consoder)). [Read the DocPilot engineering notes](https://kartikbhargava.vercel.app/work/docpilot).
