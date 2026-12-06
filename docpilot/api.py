@@ -70,6 +70,16 @@ async def upload(file: UploadFile = File(...)):
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
+@app.get('/api/documents/{doc_id}')
+def read_passages(doc_id: str):
+    rows = app.state.store.conn.execute(
+        'SELECT content FROM chunks WHERE document_id = ? ORDER BY position', (doc_id,)
+    ).fetchall()
+    if not rows:
+        raise HTTPException(status_code=404, detail='Document not found')
+    return {'passages': [row['content'] for row in rows]}
+
+
 @app.delete('/api/documents/{doc_id}')
 def delete_document(doc_id: str):
     if not app.state.store.delete_document(doc_id):
