@@ -2,7 +2,9 @@
 
 DocPilot is a **FastAPI + hybrid-search Retrieval-Augmented Generation (RAG)** prototype. Upload PDF, Markdown, and text documents, retrieve cited evidence, and optionally generate grounded answers with Gemini.
 
-> **Project status:** Local, reproducible portfolio prototype. Not a production multi-tenant SaaS. The default offline vectorizer is lexical hashing; transformer-based semantic embeddings are optional.
+**[Try DocPilot on Vercel](https://docpilot-one.vercel.app)** · Search the four sample documents or upload a public test file. Hosted uploads are shared and temporary.
+
+> **Project status:** Reproducible portfolio prototype. Not a production multi-tenant SaaS. The default offline vectorizer is lexical hashing; transformer-based semantic embeddings are optional.
 
 ## Features
 

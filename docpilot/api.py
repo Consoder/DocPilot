@@ -21,10 +21,12 @@ class Question(BaseModel):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    db_path = os.getenv('DOCPILOT_DB', str(PROJECT_ROOT / 'data' / 'docpilot.sqlite3'))
+    db_path = os.getenv('DOCPILOT_DB', '/tmp/docpilot.sqlite3' if os.getenv('VERCEL') else str(PROJECT_ROOT / 'data' / 'docpilot.sqlite3'))
     store = KnowledgeStore(db_path)
     app.state.store = store
     app.state.rag = RAGService(store)
+    if os.getenv("VERCEL"):
+        seed_demo()
     yield
     store.close()
 
